@@ -1,0 +1,8 @@
+{
+  "name": "FieldSense Agritech",
+  "description": "AI-powered smart agriculture platform for crop health monitoring, plant disease diagnostics, live weather insights, and precision irrigation management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
