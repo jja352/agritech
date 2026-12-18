@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import {
   Area,
   AreaChart,
@@ -48,7 +48,7 @@ interface GeoResult {
   longitude: number;
 }
 
-export function WeatherInsightsView({
+export const WeatherInsightsView = memo(function WeatherInsightsView({
   weather,
   loading,
   error,
@@ -114,22 +114,25 @@ export function WeatherInsightsView({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <form onSubmit={handleCitySearch} className="relative flex items-center gap-2">
-            <div className="relative">
+        <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+          <form
+            onSubmit={handleCitySearch}
+            className="relative flex items-center gap-2 flex-1 sm:flex-initial min-w-0"
+          >
+            <div className="relative flex-1 min-w-0">
               <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={cityQuery}
                 onChange={(e) => setCityQuery(e.target.value)}
                 placeholder="Change farm city..."
-                className="pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-emerald-900/60 bg-white dark:bg-[#111A15] text-slate-900 dark:text-slate-100 w-52 sm:w-64"
+                className="w-full sm:w-64 pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-emerald-900/60 bg-white dark:bg-[#111A15] text-slate-900 dark:text-slate-100"
               />
             </div>
             <button
               type="submit"
               disabled={searchingCity}
-              className="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-medium whitespace-nowrap disabled:opacity-60"
+              className="px-3.5 py-2 min-h-[40px] rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-medium whitespace-nowrap disabled:opacity-60 shrink-0"
             >
               {searchingCity ? "Finding..." : "Find"}
             </button>
@@ -139,7 +142,7 @@ export function WeatherInsightsView({
             type="button"
             onClick={onRefreshWeather}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-emerald-900/70 bg-white dark:bg-[#111A15] text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-emerald-950/40 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-slate-200 dark:border-emerald-900/70 bg-white dark:bg-[#111A15] text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-emerald-950/40 whitespace-nowrap"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -411,4 +414,4 @@ export function WeatherInsightsView({
       )}
     </div>
   );
-}
+});

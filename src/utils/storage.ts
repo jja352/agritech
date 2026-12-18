@@ -5,8 +5,9 @@ import {
   DiseaseScanReport,
   FarmSettings,
   IrrigationSchedule,
+  WeatherData,
 } from "../types/agriculture";
-import { GlobalCropSpec } from "../data/globalCropDatabase";
+import type { GlobalCropSpec } from "../data/globalCropDatabase";
 import {
   createNewAgriBotSession,
   DEFAULT_SETTINGS,
@@ -25,7 +26,10 @@ const STORAGE_KEYS = {
   AGRIBOT_SESSIONS: "fieldsense_agribot_sessions_v1",
   CUSTOM_CROP_CATALOG: "fieldsense_custom_crop_catalog_v1",
   READ_NOTIFS: "fieldsense_read_notifs_v1",
+  WEATHER_CACHE: "fieldsense_weather_cache_v1",
 };
+
+const WEATHER_CLIENT_TTL_MS = 5 * 60 * 1000;
 
 function readStorage<T>(key: string, fallback: T): T {
   try {
@@ -53,7 +57,16 @@ export function saveCrops(crops: CropRecord[]): void {
 }
 
 export function loadReports(): DiseaseScanReport[] {
-  return readStorage<DiseaseScanReport[]>(STORAGE_KEYS.REPORTS, DEMO_REPORTS);
+  const reports = readStorage<DiseaseScanReport[]>(
+    STORAGE_KEYS.REPORTS,
+    DEMO_REPORTS
+  );
+  return reports.map((r) =>
+    r.imageDataUrl.startsWith("/src/assets/images/") &&
+    r.imageDataUrl.endsWith(".jpg")
+      ? { ...r, imageDataUrl: r.imageDataUrl.replace(/\.jpg$/i, ".webp") }
+      : r
+  );
 }
 export function saveReports(reports: DiseaseScanReport[]): void {
   writeStorage(STORAGE_KEYS.REPORTS, reports);
@@ -119,6 +132,38 @@ export function loadCustomCatalogCrops(): GlobalCropSpec[] {
 }
 export function saveCustomCatalogCrops(crops: GlobalCropSpec[]): void {
   writeStorage(STORAGE_KEYS.CUSTOM_CROP_CATALOG, crops);
+}
+
+interface CachedWeatherRecord {
+  key: string;
+  cachedAt: number;
+  data: WeatherData;
+}
+
+export function loadCachedWeather(
+  lat: number,
+  lon: number
+): WeatherData | null {
+  const cached = readStorage<CachedWeatherRecord | null>(
+    STORAGE_KEYS.WEATHER_CACHE,
+    null
+  );
+  const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
+  if (!cached || cached.key !== key) return null;
+  if (Date.now() - cached.cachedAt > WEATHER_CLIENT_TTL_MS) return null;
+  return cached.data;
+}
+
+export function saveCachedWeather(
+  lat: number,
+  lon: number,
+  data: WeatherData
+): void {
+  writeStorage<CachedWeatherRecord>(STORAGE_KEYS.WEATHER_CACHE, {
+    key: `${lat.toFixed(2)},${lon.toFixed(2)}`,
+    cachedAt: Date.now(),
+    data,
+  });
 }
 
 export function resetAllDemoData() {

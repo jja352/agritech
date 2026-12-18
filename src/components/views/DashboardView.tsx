@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 import {
   Bar,
   BarChart,
@@ -35,6 +35,7 @@ import {
   formatShortDate,
   formatTemp,
 } from "../../utils/weatherCodes";
+import heroBannerUrl from "../../assets/images/crop_field_banner_1797419734714.webp";
 
 interface DashboardViewProps {
   crops: CropRecord[];
@@ -46,9 +47,9 @@ interface DashboardViewProps {
   onNavigate: (section: NavSection) => void;
 }
 
-const HERO_BANNER = "/src/assets/images/crop_field_banner_1797419734714.jpg";
+const HERO_BANNER = heroBannerUrl;
 
-export function DashboardView({
+export const DashboardView = memo(function DashboardView({
   crops,
   reports,
   schedules,
@@ -205,7 +206,7 @@ export function DashboardView({
       {/* Hero Banner & Demo Notice */}
       <div className="relative overflow-hidden rounded-xl border border-slate-200 dark:border-emerald-950/70 bg-white dark:bg-[#111A15]">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-7 p-6 flex flex-col justify-between gap-4">
+          <div className="lg:col-span-7 p-4 sm:p-6 flex flex-col justify-between gap-4">
             <div>
               <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
                 {settings.farmName} · {settings.locationName}
@@ -244,6 +245,10 @@ export function DashboardView({
             <img
               src={HERO_BANNER}
               alt="Aerial view of precision irrigated farm rows"
+              width={1200}
+              height={670}
+              fetchPriority="high"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover lg:absolute lg:inset-0"
             />
@@ -263,13 +268,13 @@ export function DashboardView({
       </div>
 
       {/* KPI Grid - 7 Required Metrics */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3">
-        <div className="p-4 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
+      <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-2.5 sm:gap-3">
+        <div className="p-3 sm:p-4 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
             <span className="text-xs font-medium">Registered Crops</span>
             <Sprout className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
           </div>
-          <p className="mt-2 text-2xl font-display font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="mt-2 text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-slate-100 tabular-nums">
             {metrics.totalCrops}
           </p>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -277,12 +282,12 @@ export function DashboardView({
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
+        <div className="p-3 sm:p-4 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
             <span className="text-xs font-medium">Healthy Plants</span>
             <Leaf className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
           </div>
-          <p className="mt-2 text-2xl font-display font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
+          <p className="mt-2 text-xl sm:text-2xl font-display font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
             {metrics.healthyPlants.toLocaleString()}
           </p>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -290,12 +295,12 @@ export function DashboardView({
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
+        <div className="p-3 sm:p-4 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
             <span className="text-xs font-medium">Diseased Plants</span>
             <ScanSearch className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />
           </div>
-          <p className="mt-2 text-2xl font-display font-bold text-amber-600 dark:text-amber-400 tabular-nums">
+          <p className="mt-2 text-xl sm:text-2xl font-display font-bold text-amber-600 dark:text-amber-400 tabular-nums">
             {metrics.diseasedPlants.toLocaleString()}
           </p>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -303,12 +308,12 @@ export function DashboardView({
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
+        <div className="p-3 sm:p-4 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
             <span className="text-xs font-medium">Soil Moisture</span>
             <Droplets className="h-4 w-4 text-sky-600 dark:text-sky-400 shrink-0" />
           </div>
-          <p className="mt-2 text-2xl font-display font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="mt-2 text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-slate-100 tabular-nums">
             {metrics.avgMoisture}%
           </p>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -316,12 +321,12 @@ export function DashboardView({
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
+        <div className="p-3 sm:p-4 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
             <span className="text-xs font-medium">Temperature</span>
             <Thermometer className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
           </div>
-          <p className="mt-2 text-2xl font-display font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="mt-2 text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-slate-100 tabular-nums">
             {weatherLoading && !weather
               ? "—"
               : weather?.current
@@ -333,12 +338,12 @@ export function DashboardView({
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
+        <div className="p-3 sm:p-4 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
             <span className="text-xs font-medium">Humidity</span>
             <Wind className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0" />
           </div>
-          <p className="mt-2 text-2xl font-display font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="mt-2 text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-slate-100 tabular-nums">
             {weatherLoading && !weather
               ? "—"
               : weather?.current
@@ -352,12 +357,12 @@ export function DashboardView({
           </p>
         </div>
 
-        <div className="col-span-2 sm:col-span-1 p-4 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
+        <div className="col-span-2 sm:col-span-1 p-3 sm:p-4 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
             <span className="text-xs font-medium">Irrigation</span>
             <Droplets className="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
           </div>
-          <p className="mt-2 text-2xl font-display font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="mt-2 text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-slate-100 tabular-nums">
             {metrics.activeIrrigations > 0
               ? `${metrics.activeIrrigations} Active`
               : "Standby"}
@@ -371,7 +376,7 @@ export function DashboardView({
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Crop Health Overview Chart */}
-        <div className="p-5 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
+        <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="text-base font-display font-semibold text-slate-900 dark:text-slate-100">
@@ -382,7 +387,7 @@ export function DashboardView({
               </p>
             </div>
           </div>
-          <div className="h-60">
+          <div className="h-52 sm:h-60">
             {cropHealthChartData.length === 0 ? (
               <div className="h-full flex items-center justify-center text-sm text-slate-500">
                 Add crops to view health distribution.
@@ -436,7 +441,7 @@ export function DashboardView({
         </div>
 
         {/* Weekly Temperature Chart */}
-        <div className="p-5 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
+        <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="text-base font-display font-semibold text-slate-900 dark:text-slate-100">
@@ -447,7 +452,7 @@ export function DashboardView({
               </p>
             </div>
           </div>
-          <div className="h-60">
+          <div className="h-52 sm:h-60">
             {weeklyTempChartData.length === 0 ? (
               <div className="h-full flex items-center justify-center text-sm text-slate-500">
                 {weatherLoading ? "Loading forecast..." : "Forecast unavailable."}
@@ -505,7 +510,7 @@ export function DashboardView({
         </div>
 
         {/* Soil Moisture Monitoring Chart */}
-        <div className="p-5 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
+        <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="text-base font-display font-semibold text-slate-900 dark:text-slate-100">
@@ -516,7 +521,7 @@ export function DashboardView({
               </p>
             </div>
           </div>
-          <div className="h-60">
+          <div className="h-52 sm:h-60">
             {soilMoistureChartData.length === 0 ? (
               <div className="h-full flex items-center justify-center text-sm text-slate-500">
                 No field moisture sensors configured.
@@ -610,6 +615,10 @@ export function DashboardView({
                   <img
                     src={rep.imageDataUrl}
                     alt={rep.suspectedDisease}
+                    width={56}
+                    height={48}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="h-12 w-14 rounded-lg object-cover bg-slate-100 dark:bg-emerald-950 shrink-0"
                   />
@@ -725,4 +734,4 @@ export function DashboardView({
       </div>
     </div>
   );
-}
+});

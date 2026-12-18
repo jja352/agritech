@@ -50,6 +50,7 @@ export type SeverityLevel = "None" | "Low" | "Moderate" | "High" | "Critical";
 
 export interface DiseaseAnalysisResult {
   isPlantLeaf: boolean;
+  isUncertain?: boolean;
   plantIdentified: string;
   healthStatus: HealthStatus;
   suspectedDisease: string;
@@ -59,6 +60,9 @@ export interface DiseaseAnalysisResult {
   possibleCauses: string[];
   preventiveMeasures: string[];
   treatmentPlan: string[];
+  organicTreatments?: string[];
+  chemicalTreatments?: string[];
+  whenToConsultExpert?: string;
   summary: string;
 }
 

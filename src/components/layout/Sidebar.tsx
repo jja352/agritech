@@ -1,3 +1,4 @@
+import { memo } from "react";
 import {
   Bot,
   CloudSun,
@@ -36,7 +37,7 @@ export const NAV_ITEMS: Array<{
   { id: "settings", label: "Settings", icon: Settings },
 ];
 
-export function Sidebar({
+export const Sidebar = memo(function Sidebar({
   activeSection,
   onSelectSection,
   mobileOpen,
@@ -135,4 +136,4 @@ export function Sidebar({
       )}
     </>
   );
-}
+});

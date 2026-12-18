@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import {
   Bot,
   Plus,
@@ -24,7 +24,7 @@ interface GlobalCropDatabaseViewProps {
   onAskAgriBot: (prompt: { text: string; specialty?: AgriBotSpecialty }) => void;
 }
 
-export function GlobalCropDatabaseView({
+export const GlobalCropDatabaseView = memo(function GlobalCropDatabaseView({
   catalog,
   settings,
   onAddCustomCrop,
@@ -165,7 +165,7 @@ export function GlobalCropDatabaseView({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-[#0B120E] rounded-lg">
+            <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-[#0B120E] rounded-lg overflow-x-auto max-w-full">
               {(["All", "Pakistan", "Custom"] as const).map((reg) => (
                 <button
                   key={reg}
@@ -361,9 +361,9 @@ export function GlobalCropDatabaseView({
 
       {/* Expandable Database Modal */}
       {addModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/50 backdrop-blur-xs">
           <div className="w-full max-w-xl rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-900/70 shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-emerald-950/70">
+            <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-emerald-950/70">
               <h2 className="text-lg font-display font-semibold text-slate-900 dark:text-slate-100">
                 Add Custom Crop to Global Database
               </h2>
@@ -379,7 +379,7 @@ export function GlobalCropDatabaseView({
 
             <form
               onSubmit={handleCreateCustomCrop}
-              className="p-6 space-y-4 overflow-y-auto"
+              className="p-4 sm:p-6 space-y-4 overflow-y-auto"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -597,4 +597,4 @@ export function GlobalCropDatabaseView({
       )}
     </div>
   );
-}
+});

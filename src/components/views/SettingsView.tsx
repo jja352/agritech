@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import { Check, RotateCcw, Trash2 } from "lucide-react";
 import { FarmSettings } from "../../types/agriculture";
 
@@ -10,7 +10,7 @@ interface SettingsViewProps {
   hasDemoRecords: boolean;
 }
 
-export function SettingsView({
+export const SettingsView = memo(function SettingsView({
   settings,
   onSaveSettings,
   onClearDemoData,
@@ -41,7 +41,7 @@ export function SettingsView({
 
       <form
         onSubmit={handleSave}
-        className="p-6 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70 space-y-6"
+        className="p-4 sm:p-6 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70 space-y-6"
       >
         <div className="space-y-4">
           <h2 className="text-base font-display font-semibold text-slate-900 dark:text-slate-100">
@@ -210,7 +210,7 @@ export function SettingsView({
           </div>
         </div>
 
-        <div className="pt-4 border-t border-slate-100 dark:border-emerald-950/60 flex items-center justify-between">
+        <div className="pt-4 border-t border-slate-100 dark:border-emerald-950/60 flex flex-wrap items-center justify-between gap-3">
           {savedNotice ? (
             <span className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-400">
               <Check className="h-4 w-4" />
@@ -229,7 +229,7 @@ export function SettingsView({
       </form>
 
       {/* Local Demo Data Controls */}
-      <div className="p-6 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70 space-y-3">
+      <div className="p-4 sm:p-6 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70 space-y-3">
         <h2 className="text-base font-display font-semibold text-slate-900 dark:text-slate-100">
           Browser Storage & Sample Data
         </h2>
@@ -260,4 +260,4 @@ export function SettingsView({
       </div>
     </div>
   );
-}
+});

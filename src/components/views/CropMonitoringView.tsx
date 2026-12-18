@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 import {
   Bot,
   Database,
@@ -15,7 +15,7 @@ import {
   FarmSettings,
   GrowthStage,
 } from "../../types/agriculture";
-import { GlobalCropSpec } from "../../data/globalCropDatabase";
+import type { GlobalCropSpec } from "../../data/globalCropDatabase";
 import { formatArea, formatShortTime } from "../../utils/weatherCodes";
 
 interface CropMonitoringViewProps {
@@ -76,7 +76,7 @@ const EMPTY_FORM: CropFormState = {
   notes: "",
 };
 
-export function CropMonitoringView({
+export const CropMonitoringView = memo(function CropMonitoringView({
   crops,
   catalog,
   preselectedSpec,
@@ -505,9 +505,9 @@ export function CropMonitoringView({
 
       {/* Add/Edit Crop Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/50 backdrop-blur-xs">
           <div className="w-full max-w-2xl rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-900/70 shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-emerald-950/70">
+            <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-emerald-950/70">
               <h2 className="text-lg font-display font-semibold text-slate-900 dark:text-slate-100">
                 {editingCrop ? `Edit ${editingCrop.name}` : "Register Crop Block"}
               </h2>
@@ -523,7 +523,7 @@ export function CropMonitoringView({
 
             <form
               onSubmit={handleSubmit}
-              className="p-6 space-y-4 overflow-y-auto"
+              className="p-4 sm:p-6 space-y-4 overflow-y-auto"
             >
               {formError && (
                 <p className="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 text-sm">
@@ -793,4 +793,4 @@ export function CropMonitoringView({
       )}
     </div>
   );
-}
+});

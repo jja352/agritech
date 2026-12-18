@@ -257,9 +257,9 @@ const MessageItem = memo(function MessageItem({
         </span>
       )}
 
-      <div className="max-w-[88%] sm:max-w-[78%] space-y-1">
+      <div className="max-w-[88%] sm:max-w-[78%] min-w-0 space-y-1">
         <div
-          className={`rounded-xl px-4 py-3 ${
+          className={`rounded-xl px-3.5 sm:px-4 py-3 break-words overflow-hidden ${
             isUser
               ? "bg-emerald-700 text-white"
               : isFailed
@@ -399,7 +399,7 @@ const SessionSidebar = memo(function SessionSidebar({
   );
 });
 
-export function AiAssistantView({
+export const AiAssistantView = memo(function AiAssistantView({
   sessions,
   activeSessionId,
   onSelectSession,
@@ -931,7 +931,7 @@ export function AiAssistantView({
   const inputIsRtl = hasRtlScript(input);
 
   return (
-    <div className="flex flex-col h-[calc(100vh-7.5rem)] min-h-[560px] space-y-4">
+    <div className="flex flex-col min-h-[580px] lg:h-[calc(100vh-7.5rem)] space-y-4">
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 shrink-0">
         <div>
@@ -1130,8 +1130,8 @@ export function AiAssistantView({
                 <span className="h-8 w-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center shrink-0 mt-0.5">
                   <Bot className="h-4 w-4" />
                 </span>
-                <div className="max-w-[88%] sm:max-w-[78%] space-y-1">
-                  <div className="rounded-xl px-4 py-3 bg-slate-50 dark:bg-[#0B120E] border border-slate-200 dark:border-emerald-950/70 text-slate-800 dark:text-slate-200">
+                <div className="max-w-[88%] sm:max-w-[78%] min-w-0 space-y-1">
+                  <div className="rounded-xl px-3.5 sm:px-4 py-3 bg-slate-50 dark:bg-[#0B120E] border border-slate-200 dark:border-emerald-950/70 text-slate-800 dark:text-slate-200 break-words overflow-hidden">
                     {activeStream.text ? (
                       <FormattedMessageText text={activeStream.text} />
                     ) : (
@@ -1276,7 +1276,7 @@ export function AiAssistantView({
               <button
                 type="button"
                 onClick={stopGeneration}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-medium shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 min-h-[42px] rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-medium shrink-0"
               >
                 <Square className="h-3.5 w-3.5 fill-current" />
                 <span className="hidden sm:inline">Stop</span>
@@ -1285,7 +1285,7 @@ export function AiAssistantView({
               <button
                 type="submit"
                 disabled={!input.trim() || compressingImage}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white text-sm font-medium shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 min-h-[42px] rounded-lg bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white text-sm font-medium shrink-0"
               >
                 <Send className="h-4 w-4" />
                 <span className="hidden sm:inline">Ask AgriBot</span>
@@ -1296,4 +1296,4 @@ export function AiAssistantView({
       </div>
     </div>
   );
-}
+});

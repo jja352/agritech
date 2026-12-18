@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import {
   Download,
   FileSpreadsheet,
@@ -20,7 +20,7 @@ interface ReportsHistoryViewProps {
   onDeleteReport: (id: string) => void;
 }
 
-export function ReportsHistoryView({
+export const ReportsHistoryView = memo(function ReportsHistoryView({
   reports,
   crops,
   schedules,
@@ -139,7 +139,7 @@ export function ReportsHistoryView({
 
       {/* Filter Strip */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 p-4 rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-950/70">
-        <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-[#0B120E] rounded-lg">
+        <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-[#0B120E] rounded-lg overflow-x-auto">
           {(
             [
               { id: "all", label: "All Scans" },
@@ -196,6 +196,10 @@ export function ReportsHistoryView({
                   <img
                     src={rep.imageDataUrl}
                     alt={rep.suspectedDisease}
+                    width={480}
+                    height={176}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
@@ -255,11 +259,11 @@ export function ReportsHistoryView({
 
       {/* Detail Modal */}
       {selectedReport && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/50 backdrop-blur-xs">
           <div className="w-full max-w-2xl rounded-xl bg-white dark:bg-[#111A15] border border-slate-200 dark:border-emerald-900/70 shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-emerald-950/70">
-              <div>
-                <h2 className="text-lg font-display font-semibold text-slate-900 dark:text-slate-100">
+            <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-emerald-950/70 gap-3">
+              <div className="min-w-0">
+                <h2 className="text-lg font-display font-semibold text-slate-900 dark:text-slate-100 truncate">
                   {selectedReport.suspectedDisease}
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -272,18 +276,21 @@ export function ReportsHistoryView({
                 type="button"
                 onClick={() => setSelectedReport(null)}
                 aria-label="Close report"
-                className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-slate-100"
+                className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 shrink-0"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="p-6 space-y-5 overflow-y-auto">
+            <div className="p-4 sm:p-6 space-y-5 overflow-y-auto">
               <img
                 src={selectedReport.imageDataUrl}
                 alt={selectedReport.suspectedDisease}
+                width={640}
+                height={224}
+                decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-full h-56 object-cover rounded-lg border border-slate-200 dark:border-emerald-950/70"
+                className="w-full h-52 sm:h-56 object-cover rounded-lg border border-slate-200 dark:border-emerald-950/70"
               />
               <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 {selectedReport.summary}
@@ -330,11 +337,50 @@ export function ReportsHistoryView({
                     ))}
                   </ul>
                 </div>
+
+                {selectedReport.organicTreatments &&
+                  selectedReport.organicTreatments.length > 0 && (
+                    <div>
+                      <h3 className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+                        Organic Treatments
+                      </h3>
+                      <ul className="mt-2 space-y-1 text-sm text-slate-700 dark:text-slate-300 list-disc pl-4">
+                        {selectedReport.organicTreatments.map((s, idx) => (
+                          <li key={idx}>{s}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                {selectedReport.chemicalTreatments &&
+                  selectedReport.chemicalTreatments.length > 0 && (
+                    <div>
+                      <h3 className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">
+                        Chemical Options & Safety
+                      </h3>
+                      <ul className="mt-2 space-y-1 text-sm text-slate-700 dark:text-slate-300 list-disc pl-4">
+                        {selectedReport.chemicalTreatments.map((s, idx) => (
+                          <li key={idx}>{s}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
               </div>
+
+              {selectedReport.whenToConsultExpert && (
+                <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-[#0B120E] border border-slate-200 dark:border-emerald-950/70">
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                    When to Consult an Agricultural Expert
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
+                    {selectedReport.whenToConsultExpert}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>
       )}
     </div>
   );
-}
+});

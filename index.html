@@ -8,6 +8,7 @@
       name="description"
       content="AI-powered smart agriculture platform for crop health monitoring, plant disease diagnostics, live weather insights, and precision irrigation management."
     />
+    <meta name="theme-color" content="#15803d" />
     <meta property="og:title" content="FieldSense Agritech — Smart Agriculture Operations" />
     <meta
       property="og:description"
@@ -15,12 +16,40 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/src/assets/images/crop_field_banner_1797419734714.webp"
+      fetchpriority="high"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <script>
+      try {
+        var s = JSON.parse(localStorage.getItem("fieldsense_settings_v1") || "{}");
+        if (s && s.theme === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body class="bg-[#F6F8F6] text-slate-900 dark:bg-[#0B120E] dark:text-slate-100 antialiased">
     <div id="root"></div>

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import {
   CloudRain,
   Droplets,
@@ -27,7 +27,7 @@ interface SmartIrrigationViewProps {
   onDeleteSchedule: (id: string) => void;
 }
 
-export function SmartIrrigationView({
+export const SmartIrrigationView = memo(function SmartIrrigationView({
   crops,
   schedules,
   weather,
@@ -112,7 +112,7 @@ export function SmartIrrigationView({
             evapotranspiration, and live precipitation forecasts.
           </p>
         </div>
-        <div className="flex items-center gap-4 text-xs text-slate-600 dark:text-slate-300">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-slate-600 dark:text-slate-300">
           <span className="inline-flex items-center gap-1.5">
             <CloudRain className="h-4 w-4 text-sky-600 dark:text-sky-400" />
             Rain Today: <strong className="font-mono tabular-nums">{rainProbToday}%</strong>
@@ -402,4 +402,4 @@ export function SmartIrrigationView({
       </div>
     </div>
   );
-}
+});

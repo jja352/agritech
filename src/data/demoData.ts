@@ -154,7 +154,7 @@ export const DEMO_REPORTS: DiseaseScanReport[] = [
     id: "scan-demo-1",
     cropId: "crop-demo-1",
     cropName: "Roma Tomatoes · North Greenhouse B",
-    imageDataUrl: "/src/assets/images/leaf_blight_sample_1797419736484.jpg",
+    imageDataUrl: "/src/assets/images/leaf_blight_sample_1797419736484.webp",
     analyzedAt: "2026-12-15T14:20:00",
     isPlantLeaf: true,
     plantIdentified: "Tomato (Solanum lycopersicum)",
@@ -182,6 +182,15 @@ export const DEMO_REPORTS: DiseaseScanReport[] = [
       "Apply OMRI-listed copper octanoate or Bacillus subtilis biofungicide on a 7-day cycle",
       "Maintain greenhouse night relative humidity below 75% via exhaust venting",
     ],
+    organicTreatments: [
+      "Bacillus subtilis (e.g., Serenade) foliar spray every 7 days",
+      "OMRI-listed copper octanoate applied in early morning before peak heat",
+    ],
+    chemicalTreatments: [
+      "Chlorothalonil or azoxystrobin protectant rotation (wear chemical-resistant gloves, goggles, and long sleeves; observe label pre-harvest interval and avoid spraying near open blossoms)",
+    ],
+    whenToConsultExpert:
+      "Consult a local agronomist if lesions spread rapidly to upper canopy stems/fruit within 5 days or fail to stabilize after two fungicide cycles.",
     summary:
       "Sample demonstrates classic concentric target-spot lesions indicative of Tomato Early Blight. Isolate affected foliage and apply targeted biofungicide while optimizing morning drip schedules.",
     isDemo: true,
@@ -190,7 +199,7 @@ export const DEMO_REPORTS: DiseaseScanReport[] = [
     id: "scan-demo-2",
     cropId: "crop-demo-5",
     cropName: "Butternut Squash · West Ridge 3",
-    imageDataUrl: "/src/assets/images/leaf_powdery_mildew_1797419735897.jpg",
+    imageDataUrl: "/src/assets/images/leaf_powdery_mildew_1797419735897.webp",
     analyzedAt: "2026-12-14T10:05:00",
     isPlantLeaf: true,
     plantIdentified: "Winter Squash (Cucurbita moschata)",
@@ -214,6 +223,15 @@ export const DEMO_REPORTS: DiseaseScanReport[] = [
       "Apply potassium bicarbonate or wettable sulfur spray at dusk when temperatures are below 29°C",
       "Follow up in 7 days with neem oil or horticultural oil emulsion coverage on both leaf surfaces",
     ],
+    organicTreatments: [
+      "Potassium bicarbonate foliar spray targeting upper and lower leaf surfaces",
+      "Cold-pressed neem oil or wettable sulfur (avoid applying sulfur above 29°C to prevent phytotoxicity)",
+    ],
+    chemicalTreatments: [
+      "Myclobutanil or trifloxystrobin rotational fungicide if infection exceeds 25% leaf area (wear PPE, avoid drift onto pollinators, and strictly follow label PHI)",
+    ],
+    whenToConsultExpert:
+      "Consult an extension specialist if mildew causes premature fruit sunscald or persists despite two alternating applications.",
     summary:
       "Superficial white fungal colonies confirm early-to-mid stage Cucurbit Powdery Mildew. Prompt foliar treatment and canopy thinning will preserve photosynthetic capacity during fruit fill.",
     isDemo: true,
@@ -222,7 +240,7 @@ export const DEMO_REPORTS: DiseaseScanReport[] = [
     id: "scan-demo-3",
     cropId: "crop-demo-4",
     cropName: "Bell Peppers · Hydro Bay 2",
-    imageDataUrl: "/src/assets/images/leaf_healthy_sample_1797419734857.jpg",
+    imageDataUrl: "/src/assets/images/leaf_healthy_sample_1797419734857.webp",
     analyzedAt: "2026-12-13T09:15:00",
     isPlantLeaf: true,
     plantIdentified: "Solanaceae Foliage Specimen",
